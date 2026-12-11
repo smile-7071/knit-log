@@ -185,7 +185,7 @@ function saveY(){['brand','name','nk','nc','gauge','fiber','gpb','mpb','price','
  if(!tmp.brand&&!tmp.name)return alert('브랜드나 실 이름을 입력하세요');
  const n=tmp.isNew;delete tmp.isNew;tmp.ut=Date.now();if(n)D.yarns.unshift(tmp);else D.yarns=D.yarns.map(y=>y.id==tmp.id?tmp:y);save();closeD();render()}
 function delY(id,b){if(!two(b))return;(D.del=D.del||{})[id]=Date.now();D.yarns=D.yarns.filter(y=>y.id!=id);save();closeD();render()}
-const SB_URL='',SB_KEY='';
+const SB_URL='https://ltxdnrgdynonpyzdvusb.supabase.co',SB_KEY='sb_publishable_VVi7RxPBhrSuIwd_5mCl3g_dtS1BpsN';
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return ''}};
 const cfg=()=>({u:(SB_URL||ls('sbu')).replace(/\/+$/,''),k:SB_KEY||ls('sbk')});
 let SYN=false,syT;
