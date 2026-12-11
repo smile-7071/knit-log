@@ -72,7 +72,7 @@ function render0(){applyName();
  $('#stores').innerHTML=[...new Set(D.yarns.map(y=>y.store).filter(Boolean))].map(s=>`<option value="${esc(s)}">`).join('');
  const q=$('#q').value.trim().toLowerCase(),L=$('#list');
  if(tab=='p'){
-  const a=D.projects.filter(p=>(sf=='전체'||p.status==sf)&&(!q||JSON.stringify([p.name,p.type,p.notes,p.needle,p.ntype,p.gauge,p.pat,p.videos,p.start,p.end,(p.use||[]).map(u=>{const y=Y(u.y);return y?[y.brand,y.name,y.color,y.store,u.color]:[u.color]})]).toLowerCase().includes(q)));
+  const a=[...D.projects].sort((x,z)=>String(z.id).localeCompare(String(x.id))).filter(p=>(sf=='전체'||p.status==sf)&&(!q||JSON.stringify([p.name,p.type,p.notes,p.needle,p.ntype,p.gauge,p.pat,p.videos,p.start,p.end,(p.use||[]).map(u=>{const y=Y(u.y);return y?[y.brand,y.name,y.color,y.store,u.color]:[u.color]})]).toLowerCase().includes(q)));
   L.innerHTML=a.length?`<div class="grid">${a.map(p=>`<div class="g1" onclick="show('${p.id}')">${p.photos&&p.photos[0]?`<img src="${p.photos[0]}">`:'🧶'}<span>${esc(p.name)}${+p.rating?' ★'+p.rating:''}</span></div>`).join('')}</div>`:'<p style="color:var(--mu)">아직 작품이 없어요. + 버튼으로 추가하세요.</p>';
  }else if(tab=='y'){
   const a=D.yarns.filter(y=>!q||JSON.stringify([y.brand,y.name,y.color,y.store,y.fiber,y.weight,y.nk,y.nc,y.gauge,y.notes,y.date,y.link,usedIn(y.id)]).toLowerCase().includes(q));
