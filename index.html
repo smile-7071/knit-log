@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나의 뜨개일기</title>
+<style>
+:root{--bg:#faf6f2;--card:#fff;--tx:#2b2326;--mu:#8a7b80;--ac:#b4506b;--ln:#eadfd8;--ok:#4f8a5b;--wa:#c98a2b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1719;--card:#2a2225;--tx:#f1e8ea;--mu:#a69498;--ac:#e07a96;--ln:#3a2f33;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1719;--card:#2a2225;--tx:#f1e8ea;--mu:#a69498;--ac:#e07a96;--ln:#3a2f33;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;max-width:560px;margin:auto;padding:12px 14px 90px}
+h1{font-size:20px;margin:6px 0 10px}h3{margin:0 0 8px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;padding:9px;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:10px;font:inherit}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input,select,textarea{width:100%;padding:9px;border:1px solid var(--ln);border-radius:8px;background:var(--card);color:var(--tx);font:inherit;font-size:16px;min-width:0;max-width:100%}input[type=date]{appearance:none;-webkit-appearance:none;min-height:42px}
+label{display:block;font-size:13px;color:var(--mu);margin:8px 0}label input,label select,label textarea{margin-top:3px;color:var(--tx)}
+button{font:inherit;padding:9px 14px;border:0;border-radius:10px;background:var(--ac);color:#fff}button.g{background:var(--ln);color:var(--tx)}button.x{background:#c0392b}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px;margin:8px 0;display:flex;gap:10px}
+.card img.t{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}.ph0{width:64px;height:64px;border-radius:10px;background:var(--ln);flex:none;display:grid;place-items:center;font-size:26px}
+.card .m{font-size:12px;color:var(--mu)}.b{font-size:11px;padding:1px 8px;border-radius:9px;background:var(--ln);margin-left:4px}
+.bar{height:6px;background:var(--ln);border-radius:4px;margin-top:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.fab{position:fixed;right:18px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;font-size:28px;padding:0;box-shadow:0 3px 10px #0003}
+dialog{width:calc(100% - 20px);max-width:520px;max-height:90vh;border:0;border-radius:16px;padding:16px;background:var(--bg);color:var(--tx)}dialog::backdrop{background:#0006}
+.r{display:flex;gap:8px;margin-top:8px}.r>*{flex:1;min-width:0}
+.ph{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.ph div{position:relative}.ph img{width:80px;height:80px;object-fit:cover;border-radius:8px}.ph span{position:absolute;top:2px;right:4px;background:#000a;color:#fff;border-radius:50%;width:20px;text-align:center;font-size:13px}
+.ur{display:flex;gap:6px;margin:5px 0}.ur select{flex:2}.ur input{flex:1}
+.big img{width:100%;border-radius:10px;margin:4px 0}a{color:var(--ac);word-break:break-all}
+.st{display:grid;grid-template-columns:1fr 1fr;gap:8px}.st div{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;text-align:center}.st b{font-size:20px;display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g1{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--ln);display:grid;place-items:center;font-size:40px}
+.g1 img{width:100%;height:100%;object-fit:cover}
+.g1 span{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;font-size:13px;color:#fff;background:linear-gradient(transparent,#000a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gal{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px 0}.gal img{width:88%;flex:none;border-radius:12px;scroll-snap-align:center;max-height:60vh;object-fit:cover}
+.kv{display:grid;grid-template-columns:70px 1fr;gap:8px 10px;margin:12px 0;font-size:14px}.kv>b{color:var(--mu);font-weight:500}
+.bg{margin:8px 0}.bg summary{cursor:pointer;padding:11px 12px;background:var(--card);border:1px solid var(--ln);border-radius:12px;list-style:none;display:flex;justify-content:space-between;align-items:center}.bg summary::-webkit-details-marker{display:none}.bg summary::before{content:'▸';color:var(--mu);margin-right:8px}.bg[open] summary::before{content:'▾'}.bg summary b{flex:1}
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script></head><body>
+<h1 id="ttl">🧶 나의 뜨개일기</h1>
+<div class="tabs"><button data-t="p">작품</button><button data-t="y">실 창고</button><button data-t="s">통계·백업</button></div>
+<input id="q" placeholder="검색 (작품, 실 이름, 색상, 구입처, 바늘, 메모…)" style="margin-bottom:6px"><select id="sf" style="margin-bottom:6px"><option>전체</option><option>진행중</option><option>완성</option><option>보류</option></select>
+<div id="list"></div>
+<button class="fab" id="fab">+</button>
+<dialog id="d"></dialog>
+<datalist id="stores"></datalist><datalist id="brands"></datalist>
+<script>
+const $=s=>document.querySelector(s);
+let D={yarns:[],projects:[]},tab='p',tmp,sf='전체',BO=new Set();
+function toast(m){let t=document.getElementById('tt');if(!t){t=document.createElement('div');t.id='tt';t.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000d;color:#fff;padding:10px 16px;border-radius:12px;z-index:99999;max-width:80%;text-align:center'}(document.querySelector('dialog[open]')||document.body).appendChild(t);t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2500)}
+window.alert=toast;
+const two=b=>{if(b.dataset.s)return true;b.dataset.s=1;const t=b.textContent;b.textContent='한 번 더 누르면 삭제';setTimeout(()=>{delete b.dataset.s;b.textContent=t},3000);return false};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const opt=(a,s)=>a.map(x=>`<option ${x==s?'selected':''}>${esc(x)}</option>`).join('');
+const idb=()=>new Promise((res,rej)=>{const r=indexedDB.open('knitlog',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function load(){try{const d=await idb();const v=await new Promise(r=>{const g=d.transaction('kv').objectStore('kv').get('d');g.onsuccess=()=>r(g.result);g.onerror=()=>r(null)});if(v)D=v}catch(e){}}
+async function putLocal(){try{const d=await idb();d.transaction('kv','readwrite').objectStore('kv').put(D,'d')}catch(e){}}
+async function save(){await putLocal();schedSync()}
+const types=()=>D.types||(D.types=['의류','가방','잡화','인형']);
+const Y=id=>D.yarns.find(y=>y.id==id);
+const used=id=>D.projects.reduce((s,p)=>s+(p.use||[]).filter(u=>u.y==id).reduce((a,u)=>a+(+u.g||0),0),0);
+const balls=y=>(+y.balls||0)+D.projects.reduce((s,p)=>s+(p.use||[]).filter(u=>u.y==y.id).reduce((a,u)=>a+(+u.balls||0),0),0);
+const total=y=>balls(y)*(+y.gpb||0);
+const usedIn=id=>D.projects.filter(p=>(p.use||[]).some(u=>u.y==id)).map(p=>p.name);
+const pcost=p=>(p.use||[]).reduce((s,u)=>{const y=Y(u.y);return s+(y?(+u.balls?(+u.balls)*(+y.price||0):(y.gpb?(+u.g||0)*(+y.price||0)/y.gpb:0)):0)},0);
+const yname=y=>[y.brand,y.name,y.color].filter(Boolean).join(' ')||'(이름 없음)';
+function dlg(h){const d=$('#d');d.innerHTML=h;if(!d.open)d.showModal()}
+const closeD=()=>$('#d').close();
+function render(){render0();if(tab=='s')cloudUI()}
+function render0(){applyName();
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));
+ $('#fab').style.display=tab=='s'?'none':'';$('#q').style.display=tab=='s'?'none':'';$('#sf').style.display=tab=='p'?'':'none';
+ $('#brands').innerHTML=[...new Set(D.yarns.map(y=>(y.brand||'').trim()).filter(Boolean))].map(s=>`<option value="${esc(s)}">`).join('');
+ $('#stores').innerHTML=[...new Set(D.yarns.map(y=>y.store).filter(Boolean))].map(s=>`<option value="${esc(s)}">`).join('');
+ const q=$('#q').value.trim().toLowerCase(),L=$('#list');
+ if(tab=='p'){
+  const a=D.projects.filter(p=>(sf=='전체'||p.status==sf)&&(!q||JSON.stringify([p.name,p.type,p.notes,p.needle,p.ntype,p.gauge,p.pat,p.videos,p.start,p.end,(p.use||[]).map(u=>{const y=Y(u.y);return y?[y.brand,y.name,y.color,y.store,u.color]:[u.color]})]).toLowerCase().includes(q)));
+  L.innerHTML=a.length?`<div class="grid">${a.map(p=>`<div class="g1" onclick="show('${p.id}')">${p.photos&&p.photos[0]?`<img src="${p.photos[0]}">`:'🧶'}<span>${esc(p.name)}${+p.rating?' ★'+p.rating:''}</span></div>`).join('')}</div>`:'<p style="color:var(--mu)">아직 작품이 없어요. + 버튼으로 추가하세요.</p>';
+ }else if(tab=='y'){
+  const a=D.yarns.filter(y=>!q||JSON.stringify([y.brand,y.name,y.color,y.store,y.fiber,y.weight,y.nk,y.nc,y.gauge,y.notes,y.date,y.link,usedIn(y.id)]).toLowerCase().includes(q));
+  const card=y=>{const t=total(y),r=t-used(y.id),pc=t?Math.max(0,r/t*100):0;return`<div class="card" onclick="yf('${y.id}')">${y.photo?`<img class="t" src="${y.photo}">`:'<div class="ph0">🧵</div>'}<div style="flex:1"><b>${esc(yname(y))}</b><div class="m">${esc([y.nk&&'대바늘 '+y.nk,y.nc&&'코바늘 '+y.nc,y.gauge&&'게이지 '+y.gauge,y.weight,y.fiber,y.store].filter(Boolean).join(' · '))} ${/^https?:/.test(y.link||'')?`<a href="${esc(y.link)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">구매 링크 ↗</a>`:''}</div><div class="m">사용 작품: ${esc(usedIn(y.id).join(', ')||'없음')}</div><div class="m">구매 ${balls(y)}볼${t?' · 총 '+t+'g':''}</div></div></div>`};
+  const gb={};a.forEach(y=>{const k=(y.brand||'').trim()||'브랜드 미입력';(gb[k]=gb[k]||[]).push(y)});
+  const ks=Object.keys(gb).sort((x,z)=>x=='브랜드 미입력'?1:z=='브랜드 미입력'?-1:x.localeCompare(z,'ko'));
+  L.innerHTML=ks.map(k=>`<details class="bg" ${q||BO.has(k)?'open':''} data-k="${esc(k)}" ontoggle="this.open?BO.add(this.dataset.k):BO.delete(this.dataset.k)"><summary><b>${esc(k)}</b><span style="color:var(--mu);font-size:12px">${gb[k].length}종 · ${gb[k].reduce((s,y)=>s+balls(y),0)}볼</span></summary>${gb[k].map(card).join('')}</details>`).join('')||'<p style="color:var(--mu)">등록된 실이 없어요.</p>';
+ }else{
+  const P=D.projects,done=P.filter(p=>p.status=='완성').length,buy=D.yarns.reduce((s,y)=>s+balls(y)*(+y.price||0),0),rt=P.filter(p=>+p.rating),avg=rt.length?(rt.reduce((s,p)=>s+ +p.rating,0)/rt.length).toFixed(1):'-';
+  const cnt=f=>{const m={};P.forEach(p=>{const k=f(p);m[k]=(m[k]||0)+1});return m};
+  const bars=(m,pct)=>{let e=Object.entries(m);if(pct)e.sort((a,b)=>b[1]-a[1]);const t=e.reduce((s,x)=>s+x[1],0),mx=Math.max(...e.map(x=>x[1]));return e.length?e.map(([k,v])=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${esc(k)}</span><span style="color:var(--mu)">${v}개${pct?' · '+Math.round(v/t*100)+'%':''}</span></div><div class="bar"><i style="width:${v/(pct?t:mx)*100}%"></i></div></div>`).join(''):'<p style="color:var(--mu);font-size:13px">아직 데이터가 없어요</p>'};
+  const yr=cnt(p=>(p.end||p.start||'').slice(0,4)||'날짜 미입력');
+  const avgBars=fn=>{const m={};rt.forEach(p=>{[...new Set([].concat(fn(p)).filter(Boolean))].forEach(k=>{(m[k]=m[k]||[]).push(+p.rating)})});const e=Object.entries(m).map(([k,a])=>[k,a.reduce((s,x)=>s+x,0)/a.length,a.length]).sort((a,b)=>b[1]-a[1]);return e.length?e.map(([k,v,n])=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><span>${esc(k)}</span><span style="color:var(--mu)">★${v.toFixed(1)} · ${n}개</span></div><div class="bar"><i style="width:${v/5*100}%;background:#e8a317"></i></div></div>`).join(''):'<p style="color:var(--mu);font-size:13px">데이터가 없어요</p>'};
+  const yo=p=>(p.use||[]).map(u=>Y(u.y)).filter(Boolean);
+  const dist=Object.fromEntries([5,4,3,2,1].map(n=>[n+'점',rt.filter(p=>+p.rating==n).length]));
+  
+  const ana=rt.length?`<h3 style="margin-top:22px">⭐ 만족도 분석 <span class="b">${rt.length}개 작품</span></h3><div style="font-size:12px;color:var(--mu)">작품 수가 적으면 참고용으로만 보세요</div>
+  <b style="font-size:13px">별점 분포</b>${bars(dist,false)}
+  <b style="font-size:13px">작품 종류별 평균</b>${avgBars(p=>p.type||'미분류')}
+  <b style="font-size:13px">바늘별 평균</b>${avgBars(p=>p.ntype||'미지정')}
+  <b style="font-size:13px">실 브랜드별 평균</b>${avgBars(p=>yo(p).map(y=>y.brand))}
+  <b style="font-size:13px">실 소재별 평균</b>${avgBars(p=>yo(p).map(y=>y.fiber))}
+  `:'<p style="color:var(--mu);margin-top:20px">만족도(별점)를 입력한 작품이 생기면 여기에 분석이 나와요.</p>';
+  L.innerHTML=`<div class="st"><div><b>${P.length}</b>전체 작품</div><div><b>${done}</b>완성</div><div><b>${D.yarns.reduce((s,y)=>s+balls(y),0)}볼</b>구매한 실</div><div><b>${avg}${avg!='-'?' ★':''}</b>평균 만족도</div><div><b>${won(buy)}</b>실 구입 총액</div><div><b>${D.yarns.length}</b>등록한 실</div></div>
+  <h3 style="margin-top:18px">연도별 작품 수</h3><div style="font-size:12px;color:var(--mu)">완성일 기준 (없으면 시작일)</div>${bars(yr,false)}
+  <h3 style="margin-top:18px">작품 종류 비율</h3>${bars(cnt(p=>p.type||'미분류'),true)}
+  <h3 style="margin-top:18px">대바늘 · 코바늘 비율</h3>${bars(cnt(p=>p.ntype||'미지정'),true)}${ana}
+  <h3 style="margin-top:22px">✏️ 앱 이름</h3><div class="r"><input id="an" value="${esc(D.appName||'')}" placeholder="나의 뜨개일기" maxlength="30"><button style="flex:none" onclick="setName()">저장</button></div>
+  <h3 style="margin-top:22px">☁️ 클라우드 동기화</h3><div id="cloud"></div>
+  <h3 style="margin-top:22px">백업 / 복원</h3><p style="color:var(--mu);font-size:13px">데이터는 이 브라우저에만 저장돼요. 사진까지 보관하려면 "백업 파일 저장"을 쓰세요. 텍스트 복사는 사진이 빠지는 대신 메모 앱에 들어갈 만큼 짧아요.</p>
+  <div class="r"><button onclick="bkFile()">백업 파일 저장</button><button class="g" onclick="$('#rf').click()">파일에서 복원</button></div><input type="file" id="rf" accept=".json,application/json" style="display:none" onchange="rsFile(this)"><div class="r" style="margin-top:8px"><button class="g" onclick="bk(1)">텍스트 복사 (사진 제외)</button><button class="g" onclick="rs()">텍스트로 복원</button></div><textarea id="bx" rows="4" style="margin-top:8px;display:none"></textarea>`;
+ }
+}
+const lite=()=>JSON.stringify({...D,projects:D.projects.map(p=>({...p,photos:[],pdfPages:[]}))});
+async function bk(l){const t=l?lite():JSON.stringify(D),b=$('#bx');try{await navigator.clipboard.writeText(t);alert('복사했어요'+(l?' (사진은 빠져요)':''))}catch(e){b.style.display='';b.value=t;b.select()}}
+async function bkFile(){const blob=new Blob([JSON.stringify(D)],{type:'application/json'}),fn='knit-log-backup-'+new Date().toISOString().slice(0,10)+'.json';let dl=null;try{dl=await window.claude.use('downloads')}catch(e){}if(dl){try{await dl.save({filename:fn,data:blob})}catch(e){if(!e||e.code!='declined')alert('저장하지 못했어요')}}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;a.click()}}
+function rsFile(el){const f=el.files[0];el.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const v=JSON.parse(r.result);if(!v.yarns||!v.projects)throw 0;D=v;save();render();alert('복원했어요')}catch(e){alert('올바른 백업 파일이 아니에요')}};r.readAsText(f)}
+function rs(){const b=$('#bx');if(b.style.display=='none'){b.style.display='';b.value='';b.placeholder='백업 텍스트를 붙여넣고 다시 [복원]';return}
+ try{const v=JSON.parse(b.value);if(!v.yarns||!v.projects)throw 0;D=v;save();render();alert('복원했어요')}catch(e){alert('올바른 백업이 아니에요')}}
+/* project */
+function show(id){const p=D.projects.find(x=>x.id==id),R=(k,v)=>v?`<b>${k}</b><div>${v}</div>`:'';
+ const link=u=>/^https?:/.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`:esc(u||'');
+ const dur=(a,b)=>{if(!a||!b)return'';const d1=new Date(a),d2=new Date(b);if(isNaN(d1)||isNaN(d2)||d2<d1)return'';let m=(d2.getFullYear()-d1.getFullYear())*12+d2.getMonth()-d1.getMonth();if(d2.getDate()<d1.getDate())m--;return m<1?Math.round((d2-d1)/864e5)+'일':m+'개월'};
+ const dd=dur(p.start,p.end),period=(p.start?esc(p.start)+(p.end?' ~ '+esc(p.end):' ~ 진행중'):(p.end?esc(p.end):''))+(dd?' <span class="b">소요 '+dd+'</span>':'');
+ const needle=[p.ntype,p.needle].filter(Boolean).map(esc).join(' ');
+ const yarns=(p.use||[]).map(u=>{const y=Y(u.y);return`<div style="margin-bottom:8px">${y?esc(yname(y)):'(삭제된 실)'}${u.color?' <span class="b">'+esc(u.color)+'</span>':''}<div style="color:var(--mu);font-size:12px">${[u.balls&&u.balls+'볼',u.g&&u.g+'g',y&&y.fiber,y&&y.nk&&'대바늘 '+y.nk,y&&y.nc&&'코바늘 '+y.nc,y&&y.gauge&&'게이지 '+y.gauge,y&&y.weight,y&&y.store].filter(Boolean).map(esc).join(' · ')}${y&&/^https?:/.test(y.link||'')?` · <a href="${esc(y.link)}" target="_blank" rel="noopener">구매 ↗</a>`:''}</div></div>`}).join('');
+ const np=p.pdfPages?p.pdfPages.length:0;
+ dlg(`<h3>${esc(p.name)} <span class="b">${p.status}</span></h3>
+ ${p.photos&&p.photos.length?`<div class="gal">${p.photos.map(s=>`<img src="${s}">`).join('')}</div>`:''}
+ <div class="kv">${R('만족도',+p.rating?'★'.repeat(+p.rating)+'☆'.repeat(5-p.rating):'')}${R('종류',esc(p.type))}${R('기간',period)}${R('바늘',needle)}${R('게이지',esc(p.gauge))}${R('사용한 실',yarns)}${R('실 원가',(p.use||[]).length?'약 '+won(pcost(p)):'')}${R('도안 출처',link(p.pat))}${R('영상',(p.videos||[]).map(v=>`<div>▶ ${link(v)}</div>`).join(''))}${R('메모',p.notes?`<div style="white-space:pre-wrap">${esc(p.notes)}</div>`:'')}</div>
+ ${np?`<div class="r"><button class="g" onclick="const v=$('#pv');v.style.display=v.style.display=='none'?'':'none'">도안 보기 (${np}쪽)</button><button onclick="dlPdf('${id}')">PDF 다운로드</button></div><div id="pv" class="big" style="display:none">${p.pdfPages.map(s=>`<img src="${s}">`).join('')}</div>`:''}
+ <div class="r" style="margin-top:14px"><button class="g" onclick="closeD()">닫기</button><button onclick="pf('${id}')">수정</button><button class="x" onclick="delP('${id}',this)">삭제</button></div>`)}
+function delP(id,b){if(!two(b))return;(D.del=D.del||{})[id]=Date.now();D.projects=D.projects.filter(p=>p.id!=id);save();closeD();render()}
+function pf(id){const p=id?D.projects.find(x=>x.id==id):{id:uid(),name:'',status:'진행중',use:[],photos:[],videos:[]};tmp=JSON.parse(JSON.stringify(p));tmp.isNew=!id;
+ dlg(`<h3>${id?'작품 수정':'새 작품'}</h3>
+ <label>이름<input id="f_name" value="${esc(tmp.name)}"></label>
+ <div class="r"><label>상태<select id="f_status">${opt(['진행중','완성','보류'],tmp.status)}</select></label><label>종류<select id="f_type" onchange="if(this.value=='__new')$('#nt').style.display='flex'">${typeOpts(tmp.type)}</select></label></div><div id="nt" class="r" style="display:none"><input id="nt_i" placeholder="새 종류 이름"><button class="g" onclick="addType()">추가</button></div>
+ <div class="r"><label>시작일<input type="date" id="f_start" value="${tmp.start||''}"></label><label>완성일<input type="date" id="f_end" value="${tmp.end||''}"></label></div>
+ <div class="r"><label>바늘 종류<select id="f_ntype"><option value="">선택</option>${opt(['코바늘','대바늘','둘 다'],tmp.ntype)}</select></label><label>바늘 사이즈<input id="f_needle" value="${esc(tmp.needle)}" placeholder="4.0mm"></label></div><label>게이지<input id="f_gauge" value="${esc(tmp.gauge)}" placeholder="20코×28단"></label>
+ <label>도안 출처/링크<input id="f_pat" value="${esc(tmp.pat)}"></label>
+ <b>사용한 실</b><div id="use"></div><button class="g" onclick="tmp.use.push({y:'',g:''});rUse()">+ 실 추가</button>
+ <p><b>완성 사진</b></p><div class="ph" id="ph"></div><input type="file" accept="image/*" multiple onchange="addPh(this)">
+ <p><b>도안 사진 → PDF</b> <span id="ppn" style="color:var(--mu);font-size:13px"></span></p><div class="ph" id="pp"></div><input type="file" accept="image/*" multiple onchange="addPp(this)"><label>영상 링크 (한 줄에 하나)<textarea id="f_vid" rows="2">${esc((tmp.videos||[]).join('\n'))}</textarea></label>
+ <div style="font-size:13px;color:var(--mu);margin-top:8px">만족도 (같은 별을 다시 누르면 취소)</div><div id="stars"></div><label>메모<textarea id="f_notes" rows="3">${esc(tmp.notes)}</textarea></label>
+ <div class="r"><button class="g" onclick="closeD()">취소</button><button onclick="saveP()">저장</button></div>`);rUse();rPh();rPp();rStars()}
+function rUse(){$('#use').innerHTML=tmp.use.map((u,i)=>`<div class="ur"><select onchange="tmp.use[${i}].y=this.value"><option value="">실 선택</option>${D.yarns.map(y=>`<option value="${y.id}" ${y.id==u.y?'selected':''}>${esc(yname(y))}</option>`).join('')}</select><button class="g" onclick="tmp.use.splice(${i},1);rUse()">✕</button></div><div class="ur" style="margin-bottom:14px"><input placeholder="색상/번호" value="${esc(u.color||'')}" oninput="tmp.use[${i}].color=this.value"><input type="number" placeholder="구매 볼 수" value="${u.balls||''}" oninput="tmp.use[${i}].balls=this.value"></div>`).join('')}
+function rPh(){$('#ph').innerHTML=tmp.photos.map((s,i)=>`<div><img src="${s}"><span onclick="tmp.photos.splice(${i},1);rPh()">✕</span></div>`).join('')}
+function addPh(el){[...el.files].forEach(f=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);tmp.photos.push(c.toDataURL('image/jpeg',.8));rPh()};im.src=r.result};r.readAsDataURL(f)});el.value=''}
+const typeOpts=c=>{if(c&&!types().includes(c))types().push(c);return '<option value="">선택</option>'+opt(types(),c)+'<option value="__new">+ 종류 추가…</option>'};
+function addType(){const n=$('#nt_i').value.trim();if(!n)return;if(!types().includes(n))types().push(n);D.tut=Date.now();save();$('#f_type').innerHTML=typeOpts(n);$('#f_type').value=n;$('#nt').style.display='none';$('#nt_i').value=''}
+function rPp(){tmp.pdfPages=tmp.pdfPages||[];$('#pp').innerHTML=tmp.pdfPages.map((s,i)=>`<div><img src="${s}"><span onclick="tmp.pdfPages.splice(${i},1);rPp()">✕</span></div>`).join('');$('#ppn').textContent=tmp.pdfPages.length?tmp.pdfPages.length+'쪽':''}
+const loadSrc=s=>new Promise((r,j)=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>j(new Error('사진을 읽지 못했어요'));im.src=s});
+async function addPp(el){const fs=[...el.files];el.value='';for(const f of fs){const s=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});const im=await loadSrc(s),k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);tmp.pdfPages.push(c.toDataURL('image/jpeg',.85))}rPp()}
+async function dlPdf(id){const p=D.projects.find(x=>x.id==id);if(!p||!p.pdfPages||!p.pdfPages.length)return;if(!window.jspdf)return alert('PDF 도구를 불러오지 못했어요. 인터넷 연결을 확인하세요');let dl=null;try{dl=await window.claude.use('downloads')}catch(e){}const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});for(let i=0;i<p.pdfPages.length;i++){const im=await loadSrc(p.pdfPages[i]),W=595,H=842,m=20,k=Math.min((W-2*m)/im.width,(H-2*m)/im.height),w=im.width*k,h=im.height*k;if(i)doc.addPage();doc.addImage(p.pdfPages[i],'JPEG',(W-w)/2,(H-h)/2,w,h)}const blob=doc.output('blob'),fn=(p.name||'도안')+'_도안.pdf';if(dl){try{await dl.save({filename:fn,data:blob})}catch(e){if(!e||e.code!='declined')alert('저장하지 못했어요')}}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;a.click()}}
+function rStars(){const r=+tmp.rating||0;$('#stars').innerHTML=[1,2,3,4,5].map(i=>`<span onclick="tmp.rating=tmp.rating==${i}?0:${i};rStars()" style="font-size:32px;cursor:pointer;margin-right:4px;color:${i<=r?'#e8a317':'var(--ln)'}">★</span>`).join('')}
+function saveP(){const g=i=>$('#f_'+i).value.trim();if(!g('name'))return alert('이름을 입력하세요');
+ Object.assign(tmp,{name:g('name'),status:g('status'),type:g('type')=='__new'?'':g('type'),ntype:g('ntype'),start:g('start'),end:g('end'),needle:g('needle'),gauge:g('gauge'),pat:g('pat'),notes:g('notes'),videos:g('vid').split('\n').map(s=>s.trim()).filter(Boolean),use:tmp.use.filter(u=>u.y)});
+ const n=tmp.isNew;delete tmp.isNew;tmp.ut=Date.now();if(n)D.projects.unshift(tmp);else D.projects=D.projects.map(p=>p.id==tmp.id?tmp:p);save();closeD();render()}
+/* yarn */
+function yf(id){const y=id?D.yarns.find(x=>x.id==id):{id:uid()};tmp=JSON.parse(JSON.stringify(y));tmp.isNew=!id;
+ const F=(k,l,t='text',ph='')=>`<label>${l}<input id="y_${k}" type="${t}" value="${esc(tmp[k])}" placeholder="${ph}" ${k=='store'?'list="stores"':k=='brand'?'list="brands"':''}></label>`;
+ dlg(`<h3>${id?'실 수정':'실 등록'}</h3><button class="g" style="width:100%" onclick="$('#ocr').click()">📷 라벨 사진으로 자동 입력</button><input type="file" id="ocr" accept="image/*" style="display:none" onchange="ocrLabel(this)"><div id="ocs" style="font-size:13px;color:var(--mu);margin:6px 0"></div><div class="r">${F('brand','브랜드')}${F('name','실 이름')}</div><div class="r">${F('nk','권장 대바늘','text','6mm')}${F('nc','권장 코바늘','text','7-8호')}</div>${F('gauge','게이지','text','20코×28단 (10cm)')}
+ ${F('fiber','소재','text','울 100%')}<div class="r">${F('gpb','볼당 g','number')}${F('mpb','볼당 m','number')}</div>${F('price','볼당 가격(원)','number')}
+ ${F('store','구입처 (매장/쇼핑몰)')}${F('link','구매 링크','url','https://')}
+ <p style="margin:10px 0 4px"><b>실 사진</b></p><div class="ph" id="yph"></div><input type="file" accept="image/*" onchange="addYph(this)"><label>메모<textarea id="y_notes" rows="2">${esc(tmp.notes)}</textarea></label>
+ <div class="r"><button class="g" onclick="closeD()">취소</button><button onclick="saveY()">저장</button>${id?`<button class="x" onclick="delY('${id}',this)">삭제</button>`:''}</div>`);rYph()}
+function rYph(){$('#yph').innerHTML=tmp.photo?`<div><img src="${tmp.photo}"><span onclick="delete tmp.photo;rYph()">✕</span></div>`:''}
+async function addYph(el){const f=el.files[0];el.value='';if(!f)return;const s=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});const im=await loadSrc(s),k=Math.min(1,500/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);tmp.photo=c.toDataURL('image/jpeg',.8);rYph()}
+let TS;
+const loadTs=()=>TS||(TS=new Promise((res,rej)=>{if(window.Tesseract)return res(window.Tesseract);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>res(window.Tesseract);s.onerror=()=>{TS=null;rej(new Error('글자 인식 도구를 불러오지 못했어요. 인터넷 연결을 확인하세요'))};document.head.appendChild(s)}));
+function parseLabel(t){const n=String(t).replace(/，/g,',').replace(/％/g,'%'),o={};let m;
+ if(m=n.match(/(\d{2,4})\s*g(?![a-zA-Z])/))o.gpb=m[1];
+ if(m=n.match(/(\d{2,4})\s*m(?![a-zA-Z])/))o.mpb=m[1];
+ if(m=n.match(/(\d+(?:\.\d+)?(?:\s*[-~]\s*\d+(?:\.\d+)?)?)\s*mm/))o.nk=m[1].replace(/\s+/g,'')+'mm';
+ if(m=n.match(/(\d+(?:\s*[-~]\s*\d+)?)\s*호/))o.nc=m[1].replace(/\s+/g,'')+'호';
+ if(m=n.match(/[가-힣A-Za-z]{1,10}\s*\d{1,3}\s*%(?:\s*[,\/]?\s*[가-힣A-Za-z]{1,10}\s*\d{1,3}\s*%)*/))o.fiber=m[0].replace(/\s+/g,' ').replace(/\s*,\s*/g,', ').trim();
+ if(m=n.match(/(\d{1,3})\s*코\s*[xX×*]?\s*(\d{1,3})\s*단/))o.gauge=m[1]+'코×'+m[2]+'단';
+ return o}
+async function ocrLabel(el){const f=el.files[0];el.value='';if(!f)return;const st=$('#ocs');
+ try{st.textContent='사진 준비 중…';
+  const s=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)}),im=await loadSrc(s),sc=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  st.textContent='글자 인식 도구를 불러오는 중… (처음엔 시간이 걸려요)';const T=await loadTs();
+  const w=await T.createWorker('kor+eng',1,{logger:m=>{if(m.status=='recognizing text')st.textContent='글자 읽는 중… '+Math.round(m.progress*100)+'%'}});
+  const r=await w.recognize(c.toDataURL('image/jpeg',.9));await w.terminate();
+  const o=parseLabel(r.data.text),map={gpb:'중량 g',mpb:'길이 m',fiber:'소재',nk:'대바늘',nc:'코바늘',gauge:'게이지'},got=[];
+  for(const key in map){if(o[key]){const e=$('#y_'+key);if(e){e.value=o[key];e.style.outline='2px solid var(--ac)';got.push(map[key]+' '+o[key])}}}
+  st.innerHTML=(got.length?'읽은 값: '+esc(got.join(' · '))+'<br>테두리가 표시된 칸이 자동으로 채워진 값이에요. 틀린 건 고쳐 주세요.':'읽은 글자에서 값을 찾지 못했어요. 직접 입력해 주세요.')+'<details><summary>읽은 글자 보기</summary><pre style="white-space:pre-wrap;font-size:12px">'+esc(r.data.text)+'</pre></details>'
+ }catch(e){st.textContent='실패: '+e.message}}
+function saveY(){['brand','name','nk','nc','gauge','fiber','gpb','mpb','price','store','link','notes'].forEach(k=>tmp[k]=$('#y_'+k).value.trim());
+ if(!tmp.brand&&!tmp.name)return alert('브랜드나 실 이름을 입력하세요');
+ const n=tmp.isNew;delete tmp.isNew;tmp.ut=Date.now();if(n)D.yarns.unshift(tmp);else D.yarns=D.yarns.map(y=>y.id==tmp.id?tmp:y);save();closeD();render()}
+function delY(id,b){if(!two(b))return;(D.del=D.del||{})[id]=Date.now();D.yarns=D.yarns.filter(y=>y.id!=id);save();closeD();render()}
+const SB_URL='',SB_KEY='';
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return ''}};
+const cfg=()=>({u:(SB_URL||ls('sbu')).replace(/\/+$/,''),k:SB_KEY||ls('sbk')});
+let SYN=false,syT;
+function schedSync(){if(SYN||!ls('sbt'))return;clearTimeout(syT);syT=setTimeout(()=>sync(true),4000)}
+function setCs(m){const e=$('#cs');if(e)e.textContent=m}
+function setSes(j){ls('sbt',j.access_token);ls('sbr',j.refresh_token);ls('sbx',String(Date.now()+(j.expires_in||3600)*1000));if(j.user){ls('sbi',j.user.id);ls('sbe',j.user.email||'')}}
+function logout(){['sbt','sbr','sbx','sbi','sbe'].forEach(k=>ls(k,null))}
+async function auth(kind,email,pw){const c=cfg(),r=await fetch(c.u+'/auth/v1/'+(kind=='signup'?'signup':'token?grant_type=password'),{method:'POST',headers:{apikey:c.k,'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})}),j=await r.json();if(!r.ok)throw new Error(j.msg||j.error_description||j.message||'실패');if(!j.access_token)return 'confirm';setSes(j);return 'ok'}
+async function token(){if(!ls('sbt'))return '';if(Date.now()<+ls('sbx')-60000)return ls('sbt');const c=cfg(),r=await fetch(c.u+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:c.k,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:ls('sbr')})}),j=await r.json();if(!r.ok){logout();throw new Error('다시 로그인해 주세요')}setSes(j);return j.access_token}
+async function sb(method,path,body,hdr){const c=cfg(),tok=await token(),r=await fetch(c.u+path,{method,headers:Object.assign({apikey:c.k,Authorization:'Bearer '+(tok||c.k),'Content-Type':'application/json'},hdr||{}),body:body?JSON.stringify(body):undefined});if(!r.ok)throw new Error((await r.text()).slice(0,150));const t=await r.text();return t?JSON.parse(t):null}
+const shr=(src,mx,q)=>new Promise(res=>{if(!src||src.length<40000)return res(src);const im=new Image();im.onload=()=>{const k=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);const o=c.toDataURL('image/jpeg',q);res(o.length<src.length?o:src)};im.onerror=()=>res(src);im.src=src});
+async function slim(x){if(!(x.photos||x.pdfPages||x.photo))return x;const o=Object.assign({},x);if(x.photos)o.photos=await Promise.all(x.photos.map(s=>shr(s,720,.65)));if(x.pdfPages)o.pdfPages=await Promise.all(x.pdfPages.map(s=>shr(s,1200,.6)));if(x.photo)o.photo=await shr(x.photo,360,.65);return o}
+async function sync(quiet,force){if(SYN)return;SYN=true;setCs('동기화 중…');try{
+ const uid=ls('sbi');D.del=D.del||{};
+ const rows=await sb('GET','/rest/v1/knit_items?select=id,kind,ut'),cm=new Map(rows.map(r=>[r.id,r]));
+ let pulled=0,pushed=0,bytes=0;const need=[];
+ for(const r of rows){const t=+r.ut;
+  if(r.kind=='del'){D.projects=D.projects.filter(x=>!(x.id==r.id&&(x.ut||0)<=t));D.yarns=D.yarns.filter(x=>!(x.id==r.id&&(x.ut||0)<=t));D.del[r.id]=Math.max(D.del[r.id]||0,t);continue}
+  if((D.del[r.id]||0)>=t)continue;
+  if(r.kind=='m'){if((D.tut||0)<t)need.push(r.id);continue}
+  const l=[...D.projects,...D.yarns].find(x=>x.id==r.id);
+  if(!l||(l.ut||0)<t)need.push(r.id)}
+ for(let i=0;i<need.length;i+=3){const ids=need.slice(i,i+3),got=await sb('GET','/rest/v1/knit_items?select=id,kind,data,ut&id=in.('+ids.map(x=>'"'+x+'"').join(',')+')');
+  for(const g of got){if(g.kind=='m'){D.types=g.data.types;D.appName=g.data.appName;D.tut=+g.ut}else{const o=g.data;o.ut=+g.ut;const a=g.kind=='p'?'projects':'yarns',k=D[a].findIndex(x=>x.id==g.id);if(k>=0)D[a][k]=o;else D[a].unshift(o)}pulled++}}
+ const up=[];
+ for(const [k,x] of [...D.projects.map(x=>['p',x]),...D.yarns.map(x=>['y',x])]){if(!x.ut)x.ut=Date.now();const c=cm.get(x.id);if(c&&+c.ut>=x.ut&&!(force&&c.kind!='del'&&(x.photos||x.pdfPages||x.photo)))continue;up.push({user_id:uid,id:x.id,kind:k,data:await slim(x),ut:x.ut})}
+ if(D.types||D.appName){D.tut=D.tut||Date.now();const c=cm.get('meta');if(!c||+c.ut<D.tut)up.push({user_id:uid,id:'meta',kind:'m',data:{types:D.types,appName:D.appName},ut:D.tut})}
+ for(const id in D.del){const c=cm.get(id);if(!c||c.kind!='del'||+c.ut<D.del[id])up.push({user_id:uid,id,kind:'del',data:{},ut:D.del[id]})}
+ for(let i=0;i<up.length;i+=3){await sb('POST','/rest/v1/knit_items?on_conflict=user_id,id',up.slice(i,i+3),{Prefer:'resolution=merge-duplicates,return=minimal'});pushed+=Math.min(3,up.length-i);bytes+=JSON.stringify(up.slice(i,i+3)).length}
+ await putLocal();render();ls('sbl',new Date().toLocaleString('ko-KR'));setCs('동기화 완료 · 받음 '+pulled+' · 올림 '+pushed+(bytes?' ('+(bytes/1048576).toFixed(1)+'MB)':''));if(!quiet)alert('동기화 완료')
+}catch(e){setCs('실패: '+e.message);if(!quiet)alert('동기화 실패: '+e.message)}finally{SYN=false}}
+function applyName(){const nm=D.appName||'나의 뜨개일기';const h=$('#ttl');if(h)h.textContent='🧶 '+nm;document.title=nm}
+function setName(){D.appName=$('#an').value.trim();D.tut=Date.now();save();applyName();alert('저장했어요')}
+function saveCfg(){ls('sbu',$('#c_u').value.trim());ls('sbk',$('#c_k').value.trim());cloudUI()}
+async function doAuth(k){try{const r=await auth(k,$('#c_e').value.trim(),$('#c_p').value);if(r=='confirm'){alert('가입했어요. 메일의 확인 링크를 누른 뒤 로그인하세요');return}cloudUI();sync()}catch(err){alert(err.message)}}
+function cloudUI(){const el=$('#cloud');if(!el)return;const c=cfg(),inn=ls('sbt'),st='<div id="cs" style="font-size:13px;color:var(--mu);margin:6px 0">'+(ls('sbl')?'마지막 동기화 '+esc(ls('sbl')):'')+'</div>';
+ if(!c.u||!c.k){el.innerHTML='<p style="font-size:13px;color:var(--mu)">Supabase 프로젝트 주소와 anon key를 입력하세요.</p><input id="c_u" placeholder="https://xxxx.supabase.co"><input id="c_k" placeholder="anon public key" style="margin-top:6px"><button style="margin-top:8px" onclick="saveCfg()">저장</button>';return}
+ if(!inn){el.innerHTML='<input id="c_e" type="email" placeholder="이메일"><input id="c_p" type="password" placeholder="비밀번호 (6자 이상)" style="margin-top:6px"><div class="r" style="margin-top:8px"><button onclick="doAuth(\'login\')">로그인</button><button class="g" onclick="doAuth(\'signup\')">가입</button></div>'+st;return}
+ el.innerHTML='<div style="font-size:14px">로그인: '+esc(ls('sbe'))+'</div>'+st+'<div class="r"><button onclick="sync()">지금 동기화</button><button class="g" onclick="logout();cloudUI()">로그아웃</button></div><button class="g" style="width:100%;margin-top:8px" onclick="sync(false,true)">클라우드 사진 용량 줄이기</button>'}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+$('#fab').onclick=()=>tab=='p'?pf():yf();$('#q').oninput=render;$('#sf').onchange=()=>{sf=$('#sf').value;render()};
+load().then(()=>{render();if(ls('sbt'))sync(true)});
+</script></body></html>
