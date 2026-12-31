@@ -37,7 +37,7 @@ dialog{width:calc(100% - 20px);max-width:520px;max-height:90vh;border:0;border-r
 .gal{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px 0}.gal img{width:88%;flex:none;border-radius:12px;scroll-snap-align:center;max-height:60vh;object-fit:cover}
 .kv{display:grid;grid-template-columns:70px 1fr;gap:8px 10px;margin:12px 0;font-size:14px}.kv>b{color:var(--mu);font-weight:500}
 .bg{margin:8px 0}.bg summary{cursor:pointer;padding:11px 12px;background:var(--card);border:1px solid var(--ln);border-radius:12px;list-style:none;display:flex;justify-content:space-between;align-items:center}.bg summary::-webkit-details-marker{display:none}.bg summary::before{content:'▸';color:var(--mu);margin-right:8px}.bg[open] summary::before{content:'▾'}.bg summary b{flex:1}
-</style><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script></head><body>
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script></head><body>
 <h1 id="ttl">🧶 나의 뜨개일기</h1>
 <div class="tabs"><button data-t="p">작품</button><button data-t="y">실 창고</button><button data-t="s">통계·백업</button></div>
 <input id="q" placeholder="검색 (작품, 실 이름, 색상, 구입처, 바늘, 메모…)" style="margin-bottom:6px"><select id="sf" style="margin-bottom:6px"><option>전체</option><option>진행중</option><option>완성</option><option>보류</option></select>
@@ -140,7 +140,7 @@ function pf(id){const p=id?D.projects.find(x=>x.id==id):{id:uid(),name:'',status
  <label>도안 출처/링크<input id="f_pat" value="${esc(tmp.pat)}"></label>
  <b>사용한 실</b><div id="use"></div><button class="g" onclick="tmp.use.push({y:'',g:''});rUse()">+ 실 추가</button>
  <p><b>완성 사진</b></p><div class="ph" id="ph"></div><input type="file" accept="image/*" multiple onchange="addPh(this)">
- <p><b>도안 사진 → PDF</b> <span id="ppn" style="color:var(--mu);font-size:13px"></span></p><div class="ph" id="pp"></div><input type="file" accept="image/*" multiple onchange="addPp(this)"><label>영상 링크 (한 줄에 하나)<textarea id="f_vid" rows="2">${esc((tmp.videos||[]).join('\n'))}</textarea></label>
+ <p><b>도안 (사진 또는 PDF)</b> <span id="ppn" style="color:var(--mu);font-size:13px"></span></p><div class="ph" id="pp"></div><input type="file" accept="image/*,application/pdf,.pdf" multiple onchange="addPp(this)"><label>영상 링크 (한 줄에 하나)<textarea id="f_vid" rows="2">${esc((tmp.videos||[]).join('\n'))}</textarea></label>
  <div style="font-size:13px;color:var(--mu);margin-top:8px">만족도 (같은 별을 다시 누르면 취소)</div><div id="stars"></div><label>메모<textarea id="f_notes" rows="3">${esc(tmp.notes)}</textarea></label>
  <div class="r"><button class="g" onclick="closeD()">취소</button><button onclick="saveP()">저장</button></div>`);rUse();rPh();rPp();rStars()}
 function rUse(){$('#use').innerHTML=tmp.use.map((u,i)=>`<div class="ur"><select onchange="tmp.use[${i}].y=this.value"><option value="">실 선택</option>${D.yarns.map(y=>`<option value="${y.id}" ${y.id==u.y?'selected':''}>${esc(yname(y))}</option>`).join('')}</select><button class="g" onclick="tmp.use.splice(${i},1);rUse()">✕</button></div><div class="ur" style="margin-bottom:14px"><input placeholder="색상/번호" value="${esc(u.color||'')}" oninput="tmp.use[${i}].color=this.value"><input type="number" placeholder="구매 볼 수" value="${u.balls||''}" oninput="tmp.use[${i}].balls=this.value"></div>`).join('')}
@@ -150,10 +150,24 @@ const typeOpts=c=>{if(c&&!types().includes(c))types().push(c);return '<option va
 function addType(){const n=$('#nt_i').value.trim();if(!n)return;if(!types().includes(n))types().push(n);D.tut=Date.now();save();$('#f_type').innerHTML=typeOpts(n);$('#f_type').value=n;$('#nt').style.display='none';$('#nt_i').value=''}
 function rPp(){tmp.pdfPages=tmp.pdfPages||[];$('#pp').innerHTML=tmp.pdfPages.map((s,i)=>`<div><img src="${s}"><span onclick="tmp.pdfPages.splice(${i},1);rPp()">✕</span></div>`).join('');$('#ppn').textContent=tmp.pdfPages.length?tmp.pdfPages.length+'쪽':''}
 const loadSrc=s=>new Promise((r,j)=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>j(new Error('사진을 읽지 못했어요'));im.src=s});
-async function addPp(el){const fs=[...el.files];el.value='';for(const f of fs){const s=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});const im=await loadSrc(s),k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);tmp.pdfPages.push(c.toDataURL('image/jpeg',.85))}rPp()}
+let ppBusy=false;
+async function addPdf(f,t){if(!window.pdfjsLib)throw new Error('PDF 도구를 불러오지 못했어요. 인터넷 연결을 확인하세요');
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ const task=pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false,cMapUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/',cMapPacked:true});
+ try{const doc=await task.promise,pages=[];
+  for(let i=1;i<=doc.numPages;i++){if(tmp!==t)return;$('#ppn').textContent='PDF 변환 중 '+i+'/'+doc.numPages;
+   const pg=await doc.getPage(i),v=pg.getViewport({scale:1}),vp=pg.getViewport({scale:1600/Math.max(v.width,v.height)}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+   await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;pages.push(c.toDataURL('image/jpeg',.85))}
+  t.pdfPages.push(...pages)}finally{task.destroy()}}
+async function addPp(el){const fs=[...el.files],t=tmp;el.value='';if(ppBusy)return alert('파일을 변환하는 중이에요. 잠시만 기다려 주세요');ppBusy=true;
+ try{for(const f of fs){if(tmp!==t)return;try{
+   if(f.type=='application/pdf'||/\.pdf$/i.test(f.name)){await addPdf(f,t);continue}
+   const s=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f)});const im=await loadSrc(s),k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);t.pdfPages.push(c.toDataURL('image/jpeg',.85))
+  }catch(e){alert(f.name+': '+(e.name=='PasswordException'?'암호가 걸린 PDF는 올릴 수 없어요':'파일을 읽지 못했어요. '+e.message))}}
+ }finally{ppBusy=false;if(tmp===t&&$('#pp'))rPp()}}
 async function dlPdf(id){const p=D.projects.find(x=>x.id==id);if(!p||!p.pdfPages||!p.pdfPages.length)return;if(!window.jspdf)return alert('PDF 도구를 불러오지 못했어요. 인터넷 연결을 확인하세요');let dl=null;try{dl=await window.claude.use('downloads')}catch(e){}const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});for(let i=0;i<p.pdfPages.length;i++){const im=await loadSrc(p.pdfPages[i]),W=595,H=842,m=20,k=Math.min((W-2*m)/im.width,(H-2*m)/im.height),w=im.width*k,h=im.height*k;if(i)doc.addPage();doc.addImage(p.pdfPages[i],'JPEG',(W-w)/2,(H-h)/2,w,h)}const blob=doc.output('blob'),fn=(p.name||'도안')+'_도안.pdf';if(dl){try{await dl.save({filename:fn,data:blob})}catch(e){if(!e||e.code!='declined')alert('저장하지 못했어요')}}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;a.click()}}
 function rStars(){const r=+tmp.rating||0;$('#stars').innerHTML=[1,2,3,4,5].map(i=>`<span onclick="tmp.rating=tmp.rating==${i}?0:${i};rStars()" style="font-size:32px;cursor:pointer;margin-right:4px;color:${i<=r?'#e8a317':'var(--ln)'}">★</span>`).join('')}
-function saveP(){const g=i=>$('#f_'+i).value.trim();if(!g('name'))return alert('이름을 입력하세요');
+function saveP(){const g=i=>$('#f_'+i).value.trim();if(ppBusy)return alert('도안을 변환하는 중이에요. 끝난 뒤 저장해 주세요');if(!g('name'))return alert('이름을 입력하세요');
  Object.assign(tmp,{name:g('name'),status:g('status'),type:g('type')=='__new'?'':g('type'),ntype:g('ntype'),start:g('start'),end:g('end'),needle:g('needle'),gauge:g('gauge'),pat:g('pat'),notes:g('notes'),videos:g('vid').split('\n').map(s=>s.trim()).filter(Boolean),use:tmp.use.filter(u=>u.y)});
  const n=tmp.isNew;delete tmp.isNew;tmp.ut=Date.now();if(n)D.projects.unshift(tmp);else D.projects=D.projects.map(p=>p.id==tmp.id?tmp:p);save();closeD();render()}
 /* yarn */
